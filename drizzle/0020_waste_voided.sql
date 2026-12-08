@@ -1,0 +1,1 @@
+ALTER TYPE "public"."waste_reason" ADD VALUE 'voided';

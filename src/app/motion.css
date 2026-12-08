@@ -1,0 +1,558 @@
+/*
+ * Motion layer: springs, pop-ups, animated icons, page entrance. Only transform, opacity, filter and
+ * clip-path move. Everything here is switched off by the reduced-motion rule in globals.css.
+ */
+:root {
+  /* a lively spring (overshoots ~5%) and a calm one */
+  --spring: linear(0, 0.013 0.9%, 0.052 1.9%, 0.212 4.2%, 0.711 10.6%, 0.906 14%, 1.028 17.9%, 1.06 20.4%, 1.071 23.4%, 1.062 27.5%, 1.013 40.1%, 0.998 48%, 0.996 56%, 1);
+  --calm: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.991 45.7%, 1.015 55%, 1.017 63.9%, 1.001);
+}
+
+/* ---------------------------------------------------------------- dialogs */
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+dialog.pop::backdrop {
+  background: radial-gradient(120% 90% at var(--px, 50%) var(--py, 50%), rgb(60 24 8 / 0.5), rgb(0 0 0 / 0.72) 60%);
+  backdrop-filter: blur(7px) saturate(1.15);
+  animation: veil-in 0.28s ease-out;
+}
+.pop-veil {
+  background: radial-gradient(120% 90% at var(--px, 50%) var(--py, 50%), rgb(60 24 8 / 0.5), rgb(0 0 0 / 0.72) 60%);
+}
+/* a light runs once around the edge of a pop-up when it opens */
+@property --edge {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes edge-run {
+  from {
+    --edge: -40deg;
+    opacity: 1;
+  }
+  to {
+    --edge: 320deg;
+    opacity: 0;
+  }
+}
+.pop-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(from var(--edge), transparent 0 72%, var(--color-season) 88%, #ffd9b8 94%, transparent);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  animation: edge-run 1.15s 0.12s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+
+/* ------------------------------------------------- drop-downs, calendars, tips */
+.popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--color-sheet) 88%, transparent);
+  backdrop-filter: blur(22px) saturate(1.6);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-pop), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+.popover::backdrop {
+  background: transparent;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from, -8px)) scale(0.97);
+    filter: blur(3px);
+  }
+}
+.popover [data-row] {
+  animation: row-in 0.34s var(--calm) backwards;
+  animation-delay: calc(min(var(--n, 0), 12) * 18ms + 40ms);
+}
+.tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+  max-width: 280px;
+}
+
+/* ---------------------------------------------------------------- buttons */
+.btn-live {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.32s var(--spring), background-color 0.2s, box-shadow 0.25s;
+}
+.btn-live:active:not(:disabled) {
+  transform: scale(0.955);
+  transition-duration: 0.08s;
+}
+.btn-live::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(130px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.28), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.btn-live:hover::before {
+  opacity: 1;
+}
+@keyframes wave {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.5;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+.btn-wave {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  animation: wave 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+.draw-check {
+  stroke-dasharray: 24;
+  animation: check-draw 0.38s 0.06s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+/* ---------------------------------------------------------------- icons */
+.ai {
+  transform-box: fill-box;
+  overflow: visible;
+}
+.ai > * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ai-pop {
+  35% {
+    transform: scale(1.24) rotate(-7deg);
+  }
+  70% {
+    transform: scale(0.95) rotate(3deg);
+  }
+}
+@keyframes ai-swing {
+  20% {
+    transform: rotate(16deg);
+  }
+  45% {
+    transform: rotate(-12deg);
+  }
+  70% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ai-turn {
+  to {
+    transform: rotate(180deg);
+  }
+}
+@keyframes ai-drive {
+  40% {
+    transform: translateX(calc(5px * var(--ai-dir, 1))) rotate(calc(-3deg * var(--ai-dir, 1)));
+  }
+  60% {
+    transform: translateX(calc(5px * var(--ai-dir, 1)));
+  }
+}
+@keyframes ai-fly {
+  45% {
+    transform: translate(8px, -8px);
+    opacity: 0;
+  }
+  46% {
+    transform: translate(-8px, 8px);
+    opacity: 0;
+  }
+}
+@keyframes ai-up {
+  40% {
+    transform: translateY(-5px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+@keyframes ai-down {
+  40% {
+    transform: translateY(4px);
+  }
+  70% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes ai-beat {
+  25% {
+    transform: scale(1.22);
+  }
+  45% {
+    transform: scale(0.94);
+  }
+  65% {
+    transform: scale(1.12);
+  }
+}
+@keyframes ai-lid {
+  40% {
+    transform: translateY(-3px) rotate(-9deg);
+  }
+  75% {
+    transform: translateY(0) rotate(2deg);
+  }
+}
+@keyframes ai-grow {
+  from {
+    transform: scaleY(0.15);
+  }
+}
+@keyframes ai-draw {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ai-write {
+  25% {
+    transform: translate(-2px, 2px) rotate(-8deg);
+  }
+  50% {
+    transform: translate(2px, 1px) rotate(4deg);
+  }
+  75% {
+    transform: translate(-1px, 2px) rotate(-5deg);
+  }
+}
+@keyframes ai-steam {
+  30% {
+    transform: translateY(-3px) scaleY(1.2);
+    opacity: 0.4;
+  }
+  60% {
+    transform: translateY(1px);
+    opacity: 1;
+  }
+}
+@keyframes ai-blink {
+  40%,
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes ai-paper {
+  from {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+}
+/* when: the button, link, row or tab around the icon is hovered, pressed or turns active */
+:where(a, button, label, summary, [role="menuitem"], .ai-host):where(:hover, :focus-visible, :active, [aria-current="page"], [aria-pressed="true"]) {
+  .ai-pop {
+    animation: ai-pop 0.55s var(--calm);
+  }
+  .ai-swing {
+    animation: ai-swing 0.7s ease-in-out;
+    transform-origin: 50% 0;
+  }
+  .ai-spin {
+    animation: ai-spin 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  .ai-turn {
+    animation: ai-turn 0.6s var(--spring);
+  }
+  .ai-drive {
+    animation: ai-drive 0.6s ease-in-out;
+  }
+  .ai-fly {
+    animation: ai-fly 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .ai-up {
+    animation: ai-up 0.5s ease-out;
+  }
+  .ai-down {
+    animation: ai-down 0.5s ease-out;
+  }
+  .ai-beat {
+    animation: ai-beat 0.6s ease-in-out;
+  }
+  .ai-write {
+    animation: ai-write 0.6s ease-in-out;
+  }
+  .ai-blink {
+    animation: ai-blink 0.45s ease-in-out;
+  }
+  .ai-lid > :nth-child(-n + 2) {
+    animation: ai-lid 0.5s var(--calm);
+  }
+  .ai-grow > * {
+    animation: ai-grow 0.5s var(--spring) backwards;
+    transform-origin: 50% 100%;
+  }
+  .ai-grow > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .ai-grow > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .ai-draw > * {
+    stroke-dasharray: 30;
+    animation: ai-draw 0.6s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  .ai-steam > :nth-child(-n + 3) {
+    animation: ai-steam 0.8s ease-in-out;
+  }
+  .ai-steam > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .ai-steam > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .ai-print > :last-child {
+    animation: ai-paper 0.55s var(--calm);
+  }
+}
+[dir="rtl"] .ai-drive {
+  --ai-dir: -1;
+}
+
+/* ---------------------------------------------------------------- pages */
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    filter: blur(6px);
+  }
+}
+.page-in > * {
+  animation: page-rise 0.62s var(--calm) backwards;
+}
+.page-in > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+.page-in > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+.page-in > :nth-child(4) {
+  animation-delay: 0.18s;
+}
+.page-in > :nth-child(5) {
+  animation-delay: 0.24s;
+}
+.page-in > :nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+.page-in tbody tr {
+  animation: row-in 0.4s var(--calm) backwards;
+  --from: 10px;
+}
+.page-in tbody tr:nth-child(1) {
+  animation-delay: 0.16s;
+}
+.page-in tbody tr:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.page-in tbody tr:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.page-in tbody tr:nth-child(4) {
+  animation-delay: 0.28s;
+}
+.page-in tbody tr:nth-child(5) {
+  animation-delay: 0.32s;
+}
+.page-in tbody tr:nth-child(n + 6) {
+  animation-delay: 0.36s;
+}
+@keyframes bar-run {
+  0% {
+    transform: scaleX(0);
+  }
+  60% {
+    transform: scaleX(0.72);
+  }
+  100% {
+    transform: scaleX(0.94);
+  }
+}
+.route-bar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 900;
+  height: 3px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, transparent, var(--color-season) 30%, #ffd2ad);
+  box-shadow: 0 0 14px 1px var(--color-season);
+  pointer-events: none;
+}
+[dir="rtl"] .route-bar {
+  transform-origin: 100% 50%;
+  background: linear-gradient(-90deg, transparent, var(--color-season) 30%, #ffd2ad);
+}
+
+/* cards lean towards the pointer, with a light that follows it */
+.lean {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--calm), border-color 0.25s;
+}
+.lean[data-on] {
+  transition: transform 0.08s linear, border-color 0.25s;
+}
+.lean::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-season) 26%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.lean[data-on]::after {
+  opacity: 1;
+}
+
+/* theme switch: the new theme opens as a circle from the button */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* pin pad */
+@keyframes pin-no {
+  15%,
+  55% {
+    transform: translateX(-12px);
+  }
+  35%,
+  75% {
+    transform: translateX(12px);
+  }
+}
+.pin-no {
+  animation: pin-no 0.45s ease-in-out;
+}
+@keyframes pin-dot {
+  40% {
+    transform: scale(1.7);
+  }
+}
+.pin-dot-on {
+  animation: pin-dot 0.35s var(--spring);
+}
+@keyframes pin-wait {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.pin-wait {
+  animation: pin-wait 0.6s ease-in-out infinite;
+}
+
+/* loading placeholders */
+@keyframes shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  border-radius: 16px;
+  background: linear-gradient(100deg, var(--color-control) 35%, color-mix(in oklab, var(--color-control) 60%, var(--color-season) 14%) 50%, var(--color-control) 65%) 0 0 / 200% 100%;
+  animation: shine 1.3s linear infinite;
+}
+
+@keyframes bar-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes bar-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+.bar-x {
+  transform-origin: left;
+  animation: bar-x 0.9s 0.2s var(--calm) backwards;
+}
+[dir="rtl"] .bar-x {
+  transform-origin: right;
+}
+.bar-y {
+  transform-origin: bottom;
+  animation: bar-y 0.8s 0.2s var(--spring) backwards;
+}
+@keyframes chart-now {
+  to {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+.chart-now {
+  animation: chart-now 1.6s ease-out infinite;
+}
+/* the hour that is still running breathes */
+@keyframes chart-now-bar {
+  50% {
+    opacity: 0.55;
+  }
+}
+.chart-now-bar {
+  animation: chart-now-bar 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-now-bar {
+    animation: none;
+  }
+}
+@keyframes chip-in {
+  from {
+    transform: scale(0);
+  }
+}
+.change-chip {
+  animation: chip-in 0.5s 0.9s var(--spring) backwards;
+}

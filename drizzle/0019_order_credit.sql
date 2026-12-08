@@ -1,0 +1,1 @@
+ALTER TABLE "orders" ADD COLUMN "credit" integer DEFAULT 0 NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "stock_orders" ADD COLUMN "reply" text;

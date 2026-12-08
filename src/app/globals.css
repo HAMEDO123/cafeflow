@@ -1,0 +1,337 @@
+@import "tailwindcss";
+@import "./motion.css";
+
+/*
+ * CafeFlow design tokens: the "Global rules" of design/UI-DIRECTION.md (approved prototypes in
+ * design/prototypes), based on the measurements in cafeflow-integration/THEME-PLAN.md.
+ * Use them through Tailwind utilities, e.g.
+ *   bg-bg bg-surface bg-sheet bg-field bg-control   border-line border-line-2 border-line-strong
+ *   text-ink text-ink-2 text-ink-3 text-price   bg-action   bg-season text-season-ink bg-season-soft
+ *   rounded-control rounded-card rounded-tile rounded-sheet rounded-full
+ * To restyle the whole app, change the values here; components only reference tokens.
+ */
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* surfaces */
+  --color-bg: #000000;
+  --color-surface: #121212; /* product cards, panels */
+  --color-sheet: #0d0d0d; /* sheets / dialogs */
+  --color-field: #111111; /* search, inputs, modals */
+  --color-field-2: #151515; /* raised cards inside sheets (e.g. QR order cards) */
+  --color-control: #1c1c1c; /* quantity buttons, keypad keys, segmented track */
+  --color-control-hover: #262626;
+  --color-panel: #070707; /* POS ticket panel */
+
+  /* borders: #1f1f1f to #2c2c2c */
+  --color-line: #1f1f1f;
+  --color-line-2: #262626;
+  --color-line-strong: #2c2c2c;
+
+  /* text */
+  --color-ink: #ffffff;
+  --color-ink-2: #bdbdbd; /* secondary */
+  --color-ink-3: #9a9a9a; /* tertiary, notes */
+  --color-price: #cfcfcf; /* prices on cards */
+
+  /* actions: green */
+  --color-action: #0e7a43;
+  --color-action-hover: #0c6a3a;
+  --color-action-press: #0a5c32; /* also the "added" state of the add button */
+  --color-action-soft: rgb(14 122 67 / 0.18);
+
+  /* active / seasonal: burnt orange */
+  --color-season: #c8561f; /* active chip, active rail item, badges */
+  --color-season-ink: #f0a070; /* text on season-soft */
+  --color-season-soft: #3a1d10; /* tag pill background */
+  --color-season-line: rgb(200 86 31 / 0.6);
+
+  /* tag pills ("موسمي", keto...) */
+  --color-tag: #3a1d10;
+  --color-tag-ink: #f0a070;
+
+  /* status */
+  --color-danger: #e5484d;
+  --color-danger-soft: rgb(229 72 77 / 0.18);
+  --color-warning: #f5a524;
+  --color-warning-soft: rgb(245 165 36 / 0.18);
+  --color-info: #5b8def;
+  --color-info-soft: rgb(91 141 239 / 0.18);
+
+  /* radius: 12-14 cards, 22-28 sheets, 999 pills (rounded-full) */
+  --radius-control: 12px;
+  --radius-card: 14px;
+  --radius-tile: 16px;
+  --radius-sheet: 24px;
+
+  /* shadows */
+  --shadow-bar: 0 12px 32px -8px rgb(0 0 0 / 0.7);
+  --shadow-pop: 0 20px 48px -12px rgb(0 0 0 / 0.8);
+  --shadow-sticky: 0 6px 12px -8px rgb(0 0 0 / 0.8); /* sticky chip bar */
+  --shadow-card: 0 0 #0000; /* photo cards: none in dark, a soft lift in light */
+  --shadow-thumb: 0 0 #0000; /* segmented-control thumb */
+
+  /* extra surfaces (dark values are the exact colours the components used before theming) */
+  --color-well: #0b0b0b; /* inset amount displays (POS) */
+  --color-key: #181818; /* keypad / quick-amount keys */
+  --color-input: #141414; /* note inputs in the customer sheets */
+  --color-chip: #1f1f1f; /* order-number and quantity chips, disabled pay */
+  --color-raised: #1a1a1a; /* pill buttons that sit on the page (call waiter) */
+  --color-action-selected: #1f3a2b; /* chosen payment method / preset */
+  --color-danger-surface: #1a0b0b; /* waiter-call cards */
+  --color-danger-surface-2: #2a0f10; /* "call" table tile */
+  --color-season-surface: #140a05; /* "track my order" bar */
+  --color-placeholder: #1d1a2b; /* product without a photo (gradient start) */
+
+  /* extra borders */
+  --color-hair: rgb(255 255 255 / 0.12); /* card and input hairlines */
+  --color-line-3: #333333; /* outlined chips, pills, switch track */
+  --color-line-4: #3a3a3a; /* hover border on tiles */
+  --color-line-hover: #4a4a4a; /* hover border on chips */
+
+  /* extra text */
+  --color-ink-soft: #d6d6d6; /* subtitles, form labels */
+  --color-ink-4: #8a8a8a; /* icons in fields, meta lines */
+  --color-ink-5: #6f6f6f; /* empty states */
+  --color-price-warm: #d9c3ad; /* prices on customer cards */
+  --color-success-ink: #5fd39a;
+  --color-danger-ink: #ff8a8d;
+  --color-danger-ink-2: #ffb3b5;
+  --color-info-ink: #9dbcff;
+  --color-tag-2: rgb(108 92 180 / 0.25); /* keto / gluten-free pills */
+  --color-tag-2-ink: #ece7f6;
+
+  /* inverted pair: white chip with black text in dark, black chip with white text in light */
+  --color-invert: #ffffff;
+  --color-invert-ink: #000000;
+}
+
+/*
+ * Light theme (html[data-theme="light"], set on the server from the `cafeflow-theme` cookie).
+ * Warm off-white with white cards; the brand green and burnt orange stay.
+ * Fixed on purpose in both themes: white photo areas, white text on green/orange buttons,
+ * dark scrims, the black status-animation "screen", receipts and the QR print sheet.
+ */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f6f3ee;
+  --color-surface: #ffffff;
+  --color-sheet: #ffffff;
+  --color-field: #f1ede7;
+  --color-field-2: #ece7e0;
+  --color-control: #e9e4dd;
+  --color-control-hover: #ded8d0;
+  --color-panel: #fbf9f6;
+
+  --color-line: #e6e0d8;
+  --color-line-2: #ddd6cd;
+  --color-line-strong: #cfc7bd;
+
+  --color-ink: #111111;
+  --color-ink-2: #4a4a4a;
+  --color-ink-3: #636363; /* #6b6b6b was 4.2:1 on control */
+  --color-price: #2b2b2b;
+
+  --color-action-soft: rgb(14 122 67 / 0.12);
+  --color-season-ink: #a2461a;
+  --color-season-soft: #fbe6d9;
+  --color-season-line: rgb(200 86 31 / 0.55);
+  --color-tag: #fbe6d9;
+  --color-tag-ink: #a2461a;
+  --color-danger: #cc3036; /* white text on it: 5.2:1 */
+  --color-danger-soft: rgb(229 72 77 / 0.12);
+  --color-warning: #8f5600;
+  --color-warning-soft: rgb(245 165 36 / 0.16);
+  --color-info-soft: rgb(91 141 239 / 0.13);
+
+  --shadow-bar: 0 12px 32px -12px rgb(0 0 0 / 0.18);
+  --shadow-pop: 0 20px 48px -16px rgb(0 0 0 / 0.22);
+  --shadow-sticky: 0 6px 14px -10px rgb(0 0 0 / 0.14);
+  --shadow-card: 0 1px 2px rgb(60 40 20 / 0.05), 0 10px 24px -16px rgb(60 40 20 / 0.22);
+  --shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.18);
+
+  --color-well: #f6f3ee;
+  --color-key: #f3efe9;
+  --color-input: #f1ede7;
+  --color-chip: #ece7e0;
+  --color-raised: #ffffff;
+  --color-action-selected: #d9ede1;
+  --color-danger-surface: #fdeeee;
+  --color-danger-surface-2: #fbe3e3;
+  --color-season-surface: #fff4ec;
+  --color-placeholder: #ece6f5;
+
+  --color-hair: #e6e0d8;
+  --color-line-3: #cfc7bd;
+  --color-line-4: #bdb4a9;
+  --color-line-hover: #a89e92;
+
+  --color-ink-soft: #383838;
+  --color-ink-4: #636363;
+  --color-ink-5: #636363;
+  --color-price-warm: #7a4f2c;
+  --color-success-ink: #0a6a39;
+  --color-danger-ink: #b42318;
+  --color-danger-ink-2: #9b1c1c;
+  --color-info-ink: #2a56b0;
+  --color-tag-2: rgb(108 92 180 / 0.14);
+  --color-tag-2-ink: #4a3c96;
+
+  --color-invert: #111111;
+  --color-invert-ink: #ffffff;
+}
+
+/* `light:` variant for the few things that differ beyond colour tokens (photo-card lift, animation frame). */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-season-ink);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  /* Native <dialog> backdrop used by ui/dialog */
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.65);
+  }
+}
+
+/* Theme switch: a short colour cross-fade. The class is only set for ~350 ms by useTheme, and not at
+   all under prefers-reduced-motion (and the reduced-motion rule below would cut it anyway). */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, outline-color !important;
+  transition-duration: 0.3s !important;
+  transition-timing-function: ease !important;
+  transition-delay: 0s !important;
+}
+
+/* CSS animations/transitions honour reduced motion; motion/react does too (MotionConfig in providers.tsx). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inventory (design/prototypes/Inventory, Fridges): pulsing "out" chips, blinking alert dot, alert border. */
+@keyframes inv-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.45, 1.8);
+    opacity: 0;
+  }
+}
+@keyframes inv-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes inv-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.inv-pulse {
+  animation: inv-pulse 1.6s ease-out infinite;
+}
+.inv-blink {
+  animation: inv-blink 1.2s ease-in-out infinite;
+}
+.inv-glow {
+  animation: inv-glow 1.4s ease-in-out infinite;
+}
+
+/* Waiter board: a table calling the waiter. The tile breathes red and sends out a ring; the hand waves. */
+@keyframes call-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-danger) 60%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--color-danger) 0%, transparent);
+  }
+}
+@keyframes call-breathe {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+@keyframes call-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(18deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+@utility call-ring {
+  animation: call-ring 1.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@utility call-breathe {
+  animation: call-breathe 1.4s ease-in-out infinite;
+}
+@utility call-wave {
+  transform-origin: 70% 85%;
+  animation: call-wave 1.6s ease-in-out infinite;
+}

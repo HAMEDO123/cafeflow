@@ -1,0 +1,1490 @@
+{
+ "source": "Derived from tablemind-import-map.json (category order, product order, featured). Feed: menu-feed.json.",
+ "featuredSection": {
+  "nameAr": "خيرات الخريف",
+  "nameEn": "Autumn Menu"
+ },
+ "categories": [
+  {
+   "key": "c2",
+   "nameAr": "مشروبات القهوة الساخنة المختصة",
+   "nameEn": "Hot Specialty Coffee",
+   "sections": [
+    "cat-22"
+   ]
+  },
+  {
+   "key": "c3",
+   "nameAr": "مشروبات القهوة المختصة المثلجة",
+   "nameEn": "Iced Specialty Coffee",
+   "sections": [
+    "cat-23"
+   ]
+  },
+  {
+   "key": "c4",
+   "nameAr": "مشروبات موسمية",
+   "nameEn": "Seasonal Drinks",
+   "sections": [
+    "cat-48"
+   ]
+  },
+  {
+   "key": "c5",
+   "nameAr": "فرابيه القهوة",
+   "nameEn": "Coffee Frappe",
+   "sections": [
+    "cat-19"
+   ]
+  },
+  {
+   "key": "c6",
+   "nameAr": "كريم فرابيه",
+   "nameEn": "Creme Frappe",
+   "sections": [
+    "cat-20"
+   ]
+  },
+  {
+   "key": "c7",
+   "nameAr": "هوت تشوكليت",
+   "nameEn": "Hot Chocolate",
+   "sections": [
+    "cat-21"
+   ]
+  },
+  {
+   "key": "c8",
+   "nameAr": "شاي",
+   "nameEn": "Tea",
+   "sections": [
+    "cat-27"
+   ]
+  },
+  {
+   "key": "c9",
+   "nameAr": "عصائر وشاي مثلج",
+   "nameEn": "Iced Tea And Fresh Juices",
+   "sections": [
+    "cat-24"
+   ]
+  },
+  {
+   "key": "c10",
+   "nameAr": "موهيتو",
+   "nameEn": "Mojito",
+   "sections": [
+    "cat-25"
+   ]
+  },
+  {
+   "key": "c11",
+   "nameAr": "قوالب كيك",
+   "nameEn": "Full Cakes",
+   "sections": [
+    "cat-14"
+   ]
+  },
+  {
+   "key": "c12",
+   "nameAr": "قوالب كيك (تواصي)",
+   "nameEn": "Full Cake (Pre-Orders)",
+   "sections": [
+    "cat-49"
+   ]
+  },
+  {
+   "key": "c13",
+   "nameAr": "قوالب كيك خالية من الجلوتين",
+   "nameEn": "Gluten-free Full Cake",
+   "sections": [
+    "cat-43"
+   ]
+  },
+  {
+   "key": "c14",
+   "nameAr": "قطع الكيك والحلويات",
+   "nameEn": "Cake Pieces & Sweets",
+   "sections": [
+    "cat-10"
+   ]
+  },
+  {
+   "key": "c15",
+   "nameAr": "كرواسون",
+   "nameEn": "Croissants",
+   "sections": [
+    "cat-2"
+   ]
+  },
+  {
+   "key": "c16",
+   "nameAr": "السندويشات",
+   "nameEn": "Sandwiches",
+   "sections": [
+    "cat-6"
+   ]
+  },
+  {
+   "key": "c17",
+   "nameAr": "بيتزا ومناقيش",
+   "nameEn": "Pizza & Manaqeesh",
+   "sections": [
+    "cat-18",
+    "cat-15"
+   ]
+  },
+  {
+   "key": "c18",
+   "nameAr": "باستا",
+   "nameEn": "Pasta",
+   "sections": [
+    "cat-16"
+   ]
+  },
+  {
+   "key": "c19",
+   "nameAr": "السلطات",
+   "nameEn": "Salads",
+   "sections": [
+    "cat-8"
+   ]
+  },
+  {
+   "key": "c20",
+   "nameAr": "بايغل",
+   "nameEn": "Bagel",
+   "sections": [
+    "cat-3"
+   ]
+  },
+  {
+   "key": "c21",
+   "nameAr": "خبز الكيتو",
+   "nameEn": "Keto Bread",
+   "sections": [
+    "cat-4"
+   ]
+  },
+  {
+   "key": "c22",
+   "nameAr": "الكوكي والمافن",
+   "nameEn": "Cookies & Muffins",
+   "sections": [
+    "cat-11"
+   ]
+  },
+  {
+   "key": "c23",
+   "nameAr": "جلوتين فري",
+   "nameEn": "Gluten-free",
+   "sections": [
+    "cat-12",
+    "cat-6"
+   ]
+  },
+  {
+   "key": "c24",
+   "nameAr": "كاسات الجرانولا",
+   "nameEn": "Granola Cups",
+   "sections": [
+    "cat-9"
+   ]
+  },
+  {
+   "key": "c25",
+   "nameAr": "بارز",
+   "nameEn": "Bars",
+   "sections": [
+    "cat-47"
+   ]
+  },
+  {
+   "key": "c26",
+   "nameAr": "بوكس حلويات",
+   "nameEn": "Sweet Packs",
+   "sections": [
+    "cat-13"
+   ]
+  },
+  {
+   "key": "c27",
+   "nameAr": "طلب جانبي",
+   "nameEn": "Sides",
+   "sections": [
+    "cat-44"
+   ]
+  },
+  {
+   "key": "c28",
+   "nameAr": "أكياس القهوة",
+   "nameEn": "Coffee Bags",
+   "sections": [
+    "cat-30"
+   ]
+  },
+  {
+   "key": "c29",
+   "nameAr": "أدوات القهوة",
+   "nameEn": "Specialty Coffee Tools",
+   "sections": [
+    "cat-36"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "ref": "p-10345",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10342",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10341",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10336",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10334",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10337",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10343",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10333",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10338",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10335",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10347",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10339",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10344",
+   "category": "c2"
+  },
+  {
+   "ref": "p-10351",
+   "category": "c2"
+  },
+  {
+   "ref": "p-12402",
+   "category": "c2"
+  },
+  {
+   "ref": "p-12426",
+   "category": "c2"
+  },
+  {
+   "ref": "p-2694",
+   "category": "c3"
+  },
+  {
+   "ref": "p-10359",
+   "category": "c3"
+  },
+  {
+   "ref": "p-10353",
+   "category": "c3"
+  },
+  {
+   "ref": "p-10356",
+   "category": "c3"
+  },
+  {
+   "ref": "p-10352",
+   "category": "c3"
+  },
+  {
+   "ref": "p-10358",
+   "category": "c3"
+  },
+  {
+   "ref": "p-10362",
+   "category": "c3"
+  },
+  {
+   "ref": "p-10355",
+   "category": "c3"
+  },
+  {
+   "ref": "p-10357",
+   "category": "c3"
+  },
+  {
+   "ref": "p-12403",
+   "category": "c3"
+  },
+  {
+   "ref": "p-12182",
+   "category": "c4"
+  },
+  {
+   "ref": "p-12184",
+   "category": "c4"
+  },
+  {
+   "ref": "p-12185",
+   "category": "c4"
+  },
+  {
+   "ref": "p-12187",
+   "category": "c4"
+  },
+  {
+   "ref": "p-12188",
+   "category": "c4"
+  },
+  {
+   "ref": "p-12245",
+   "category": "c4"
+  },
+  {
+   "ref": "p-12246",
+   "category": "c4"
+  },
+  {
+   "ref": "p-12271",
+   "category": "c4"
+  },
+  {
+   "ref": "p-12275",
+   "category": "c4"
+  },
+  {
+   "ref": "p-10369",
+   "category": "c5"
+  },
+  {
+   "ref": "p-10368",
+   "category": "c5"
+  },
+  {
+   "ref": "p-10365",
+   "category": "c5"
+  },
+  {
+   "ref": "p-10366",
+   "category": "c5"
+  },
+  {
+   "ref": "p-10374",
+   "category": "c6"
+  },
+  {
+   "ref": "p-10371",
+   "category": "c6"
+  },
+  {
+   "ref": "p-10377",
+   "category": "c6"
+  },
+  {
+   "ref": "p-10375",
+   "category": "c6"
+  },
+  {
+   "ref": "p-10373",
+   "category": "c6"
+  },
+  {
+   "ref": "p-10372",
+   "category": "c6"
+  },
+  {
+   "ref": "p-10378",
+   "category": "c6"
+  },
+  {
+   "ref": "p-12281",
+   "category": "c6"
+  },
+  {
+   "ref": "p-12314",
+   "category": "c6"
+  },
+  {
+   "ref": "p-12321",
+   "category": "c6"
+  },
+  {
+   "ref": "p-10348",
+   "category": "c7"
+  },
+  {
+   "ref": "p-10349",
+   "category": "c7"
+  },
+  {
+   "ref": "p-10350",
+   "category": "c7"
+  },
+  {
+   "ref": "p-12352",
+   "category": "c7"
+  },
+  {
+   "ref": "p-10380",
+   "category": "c8"
+  },
+  {
+   "ref": "p-10381",
+   "category": "c8"
+  },
+  {
+   "ref": "p-10379",
+   "category": "c8"
+  },
+  {
+   "ref": "p-10383",
+   "category": "c9"
+  },
+  {
+   "ref": "p-10382",
+   "category": "c9"
+  },
+  {
+   "ref": "p-10385",
+   "category": "c9"
+  },
+  {
+   "ref": "p-10384",
+   "category": "c9"
+  },
+  {
+   "ref": "p-10761",
+   "category": "c9"
+  },
+  {
+   "ref": "p-11369",
+   "category": "c9"
+  },
+  {
+   "ref": "p-11370",
+   "category": "c9"
+  },
+  {
+   "ref": "p-11923",
+   "category": "c9"
+  },
+  {
+   "ref": "p-11924",
+   "category": "c9"
+  },
+  {
+   "ref": "p-10392",
+   "category": "c10"
+  },
+  {
+   "ref": "p-10388",
+   "category": "c10"
+  },
+  {
+   "ref": "p-10393",
+   "category": "c10"
+  },
+  {
+   "ref": "p-10395",
+   "category": "c10"
+  },
+  {
+   "ref": "p-10391",
+   "category": "c10"
+  },
+  {
+   "ref": "p-10390",
+   "category": "c10"
+  },
+  {
+   "ref": "p-10389",
+   "category": "c10"
+  },
+  {
+   "ref": "p-10394",
+   "category": "c10"
+  },
+  {
+   "ref": "p-11363",
+   "category": "c10"
+  },
+  {
+   "ref": "p-10307",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10308",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10306",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10304",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10309",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10303",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10301",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10298",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10300",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10299",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10645",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10648",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10649",
+   "category": "c11"
+  },
+  {
+   "ref": "p-11761",
+   "category": "c11"
+  },
+  {
+   "ref": "p-11777",
+   "category": "c11"
+  },
+  {
+   "ref": "p-12137",
+   "category": "c11"
+  },
+  {
+   "ref": "p-12142",
+   "category": "c11"
+  },
+  {
+   "ref": "p-10305",
+   "category": "c12"
+  },
+  {
+   "ref": "p-11667",
+   "category": "c12"
+  },
+  {
+   "ref": "p-11931",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12256",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12257",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12258",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12259",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12260",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12261",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12262",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12263",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12396",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12398",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12400",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12401",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12229",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12230",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12234",
+   "category": "c12"
+  },
+  {
+   "ref": "p-12235",
+   "category": "c12"
+  },
+  {
+   "ref": "p-11354",
+   "category": "c13"
+  },
+  {
+   "ref": "p-11355",
+   "category": "c13"
+  },
+  {
+   "ref": "p-11357",
+   "category": "c13"
+  },
+  {
+   "ref": "p-11762",
+   "category": "c13"
+  },
+  {
+   "ref": "p-11356",
+   "category": "c13"
+  },
+  {
+   "ref": "p-11358",
+   "category": "c13"
+  },
+  {
+   "ref": "p-11360",
+   "category": "c13"
+  },
+  {
+   "ref": "p-11573",
+   "category": "c13"
+  },
+  {
+   "ref": "p-12250",
+   "category": "c13"
+  },
+  {
+   "ref": "p-10245",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10252",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10244",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10243",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10251",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10228",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10256",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10240",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10234",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10230",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10249",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10239",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10229",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10248",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10225",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10233",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10247",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10231",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10238",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10237",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10222",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10246",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10254",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10650",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10653",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10654",
+   "category": "c14"
+  },
+  {
+   "ref": "p-11381",
+   "category": "c14"
+  },
+  {
+   "ref": "p-11668",
+   "category": "c14"
+  },
+  {
+   "ref": "p-11776",
+   "category": "c14"
+  },
+  {
+   "ref": "p-11798",
+   "category": "c14"
+  },
+  {
+   "ref": "p-11834",
+   "category": "c14"
+  },
+  {
+   "ref": "p-11933",
+   "category": "c14"
+  },
+  {
+   "ref": "p-12138",
+   "category": "c14"
+  },
+  {
+   "ref": "p-12143",
+   "category": "c14"
+  },
+  {
+   "ref": "p-12150",
+   "category": "c14"
+  },
+  {
+   "ref": "p-12154",
+   "category": "c14"
+  },
+  {
+   "ref": "p-12157",
+   "category": "c14"
+  },
+  {
+   "ref": "p-12158",
+   "category": "c14"
+  },
+  {
+   "ref": "p-12160",
+   "category": "c14"
+  },
+  {
+   "ref": "p-10156",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10153",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10155",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10154",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10152",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10151",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10150",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10149",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10148",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10144",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10147",
+   "category": "c15"
+  },
+  {
+   "ref": "p-10145",
+   "category": "c15"
+  },
+  {
+   "ref": "p-11797",
+   "category": "c15"
+  },
+  {
+   "ref": "p-5123",
+   "category": "c16"
+  },
+  {
+   "ref": "p-10202",
+   "category": "c16"
+  },
+  {
+   "ref": "p-10201",
+   "category": "c16"
+  },
+  {
+   "ref": "p-10195",
+   "category": "c16"
+  },
+  {
+   "ref": "p-10199",
+   "category": "c16"
+  },
+  {
+   "ref": "p-10205",
+   "category": "c16"
+  },
+  {
+   "ref": "p-10203",
+   "category": "c16"
+  },
+  {
+   "ref": "p-10197",
+   "category": "c16"
+  },
+  {
+   "ref": "p-10783",
+   "category": "c16"
+  },
+  {
+   "ref": "p-12083",
+   "category": "c16"
+  },
+  {
+   "ref": "p-12084",
+   "category": "c16"
+  },
+  {
+   "ref": "p-12085",
+   "category": "c16"
+  },
+  {
+   "ref": "p-12086",
+   "category": "c16"
+  },
+  {
+   "ref": "p-12089",
+   "category": "c16"
+  },
+  {
+   "ref": "p-10328",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10327",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10326",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10325",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10324",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10323",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10322",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10321",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10320",
+   "category": "c17"
+  },
+  {
+   "ref": "p-11380",
+   "category": "c17"
+  },
+  {
+   "ref": "p-12043",
+   "category": "c17"
+  },
+  {
+   "ref": "p-12044",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10318",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10317",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10319",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10316",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10312",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10314",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10313",
+   "category": "c17"
+  },
+  {
+   "ref": "p-11379",
+   "category": "c17"
+  },
+  {
+   "ref": "p-10332",
+   "category": "c18"
+  },
+  {
+   "ref": "p-10330",
+   "category": "c18"
+  },
+  {
+   "ref": "p-10331",
+   "category": "c18"
+  },
+  {
+   "ref": "p-10213",
+   "category": "c19"
+  },
+  {
+   "ref": "p-10211",
+   "category": "c19"
+  },
+  {
+   "ref": "p-10210",
+   "category": "c19"
+  },
+  {
+   "ref": "p-10209",
+   "category": "c19"
+  },
+  {
+   "ref": "p-10774",
+   "category": "c19"
+  },
+  {
+   "ref": "p-10793",
+   "category": "c19"
+  },
+  {
+   "ref": "p-12129",
+   "category": "c19"
+  },
+  {
+   "ref": "p-12131",
+   "category": "c19"
+  },
+  {
+   "ref": "p-12134",
+   "category": "c19"
+  },
+  {
+   "ref": "p-10170",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10167",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10169",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10168",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10166",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10165",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10164",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10163",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10162",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10158",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10160",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10161",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10159",
+   "category": "c20"
+  },
+  {
+   "ref": "p-10183",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10180",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10182",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10181",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10179",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10178",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10177",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10175",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10174",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10173",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10172",
+   "category": "c21"
+  },
+  {
+   "ref": "p-11418",
+   "category": "c21"
+  },
+  {
+   "ref": "p-10267",
+   "category": "c22"
+  },
+  {
+   "ref": "p-10260",
+   "category": "c22"
+  },
+  {
+   "ref": "p-10259",
+   "category": "c22"
+  },
+  {
+   "ref": "p-10265",
+   "category": "c22"
+  },
+  {
+   "ref": "p-10258",
+   "category": "c22"
+  },
+  {
+   "ref": "p-10263",
+   "category": "c22"
+  },
+  {
+   "ref": "p-10257",
+   "category": "c22"
+  },
+  {
+   "ref": "p-10264",
+   "category": "c22"
+  },
+  {
+   "ref": "p-11799",
+   "category": "c22"
+  },
+  {
+   "ref": "p-10282",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10284",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10281",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10270",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10274",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10280",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10279",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10278",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10277",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10273",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10276",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10655",
+   "category": "c23"
+  },
+  {
+   "ref": "p-11590",
+   "category": "c23"
+  },
+  {
+   "ref": "p-11591",
+   "category": "c23"
+  },
+  {
+   "ref": "p-11830",
+   "category": "c23"
+  },
+  {
+   "ref": "p-12233",
+   "category": "c23"
+  },
+  {
+   "ref": "p-12311",
+   "category": "c23"
+  },
+  {
+   "ref": "p-11774",
+   "category": "c23"
+  },
+  {
+   "ref": "p-11775",
+   "category": "c23"
+  },
+  {
+   "ref": "p-11921",
+   "category": "c23"
+  },
+  {
+   "ref": "p-10221",
+   "category": "c24"
+  },
+  {
+   "ref": "p-10215",
+   "category": "c24"
+  },
+  {
+   "ref": "p-10220",
+   "category": "c24"
+  },
+  {
+   "ref": "p-10219",
+   "category": "c24"
+  },
+  {
+   "ref": "p-12088",
+   "category": "c24"
+  },
+  {
+   "ref": "p-11991",
+   "category": "c25"
+  },
+  {
+   "ref": "p-11992",
+   "category": "c25"
+  },
+  {
+   "ref": "p-11993",
+   "category": "c25"
+  },
+  {
+   "ref": "p-11994",
+   "category": "c25"
+  },
+  {
+   "ref": "p-11995",
+   "category": "c25"
+  },
+  {
+   "ref": "p-11996",
+   "category": "c25"
+  },
+  {
+   "ref": "p-10289",
+   "category": "c26"
+  },
+  {
+   "ref": "p-10288",
+   "category": "c26"
+  },
+  {
+   "ref": "p-10287",
+   "category": "c26"
+  },
+  {
+   "ref": "p-10285",
+   "category": "c26"
+  },
+  {
+   "ref": "p-12051",
+   "category": "c26"
+  },
+  {
+   "ref": "p-4469",
+   "category": "c27"
+  },
+  {
+   "ref": "p-10387",
+   "category": "c27"
+  },
+  {
+   "ref": "p-10386",
+   "category": "c27"
+  },
+  {
+   "ref": "p-10791",
+   "category": "c27"
+  },
+  {
+   "ref": "p-10836",
+   "category": "c27"
+  },
+  {
+   "ref": "p-10837",
+   "category": "c27"
+  },
+  {
+   "ref": "p-10838",
+   "category": "c27"
+  },
+  {
+   "ref": "p-10839",
+   "category": "c27"
+  },
+  {
+   "ref": "p-10399",
+   "category": "c28"
+  },
+  {
+   "ref": "p-10402",
+   "category": "c28"
+  },
+  {
+   "ref": "p-10403",
+   "category": "c28"
+  },
+  {
+   "ref": "p-10400",
+   "category": "c28"
+  },
+  {
+   "ref": "p-10405",
+   "category": "c28"
+  },
+  {
+   "ref": "p-12057",
+   "category": "c28"
+  },
+  {
+   "ref": "p-12058",
+   "category": "c28"
+  },
+  {
+   "ref": "p-12411",
+   "category": "c28"
+  },
+  {
+   "ref": "p-3085",
+   "category": "c29"
+  },
+  {
+   "ref": "p-5210",
+   "category": "c29"
+  },
+  {
+   "ref": "p-10680",
+   "category": "c29"
+  },
+  {
+   "ref": "p-11431",
+   "category": "c29"
+  },
+  {
+   "ref": "p-11750",
+   "category": "c29"
+  },
+  {
+   "ref": "p-11770",
+   "category": "c29"
+  }
+ ],
+ "featured": [
+  "p-12182",
+  "p-12184",
+  "p-12185",
+  "p-12187",
+  "p-12188",
+  "p-12137",
+  "p-12138",
+  "p-12150",
+  "p-12154",
+  "p-12157",
+  "p-12158",
+  "p-12160",
+  "p-12129",
+  "p-12131",
+  "p-12134"
+ ]
+}

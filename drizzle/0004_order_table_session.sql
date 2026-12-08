@@ -1,0 +1,1 @@
+ALTER TABLE "orders" ADD COLUMN "table_session" text;
